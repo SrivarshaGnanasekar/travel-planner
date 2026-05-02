@@ -118,7 +118,7 @@ router.put("/:tripId/checklist/:index", auth, async (req, res) => {
 // =========================
 router.post("/ai-itinerary", auth, async (req, res) => {
   try {
-    const { place, days, budget } = req.body;
+    const { place, days, budget, persons, startingLocation } = req.body;
 
     console.log("AI Request:", req.body);
 
@@ -154,6 +154,8 @@ RULES:
 TRIP DETAILS:
 Destination: ${place}
 Days: ${days}
+Persons: ${persons ? persons : "Not specified"}
+Starting Location: ${startingLocation ? startingLocation : "Not specified"}
 Total Budget: ₹${totalBudget}
 
 BUDGET BREAKDOWN (MANDATORY USE):
@@ -167,8 +169,8 @@ OUTPUT FORMAT (VERY IMPORTANT):
 Return in this exact structure:
 
 🏡 TRIP SUMMARY
-- Destination: ${place}
-- Duration: ${days} Days
+- Source to Destination: ${startingLocation ? startingLocation : "?"} -> ${place}
+- Duration: ${days} Days for ${persons ? persons : "1"} Persons
 - Style: Budget / Mid-range / Premium (choose one)
 
 📍 DAY-WISE ITINERARY

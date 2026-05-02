@@ -10,6 +10,8 @@ new mongoose.Schema({
   title: String,
   
   days: Number,
+  persons: Number,
+  startingLocation: String,
 
   destinations: [
 
